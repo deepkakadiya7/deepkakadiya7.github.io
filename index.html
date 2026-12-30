@@ -272,7 +272,11 @@ html{scroll-behavior:auto}html.lenis,html.lenis body{height:auto}
 .herosocial{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:4px;font-size:15px}
 .herosocial span{color:var(--soft);font-weight:600}.herosocial a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:1px}
 @media(max-width:700px){.fcards{grid-template-columns:1fr}#follow{padding:48px 18px}}
-.day a.mll{color:var(--ink);text-decoration:none;font-weight:600}.day a.mll:hover{color:var(--blue);text-decoration:underline}</style>
+.day a.mll{color:var(--ink);text-decoration:none;font-weight:600}.day a.mll:hover{color:var(--blue);text-decoration:underline}
+.gal{max-width:980px;margin:22px 0 24px}.gal .shots{margin:0;gap:18px}.gal .shots figure,.gal .shots figure:only-child{flex:0 0 100%}
+.shots img,.shots figure:hover img{transform:none;transition:none}
+.gnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid #bdbab3;background:none;color:var(--ink);font:500 20px/1 M,sans-serif;cursor:pointer;transition:background .25s,color .25s}.gnav button:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:#fff}.gnav button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.gnav button:disabled{opacity:.35;cursor:default}.gnav span{min-width:52px;text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}
+</style>
 <script>/**
  * marked v12.0.2 - a markdown parser
  * Copyright (c) 2011-2024, Christopher Jeffrey. (MIT Licensed)
@@ -357,6 +361,17 @@ document.addEventListener("click",function(e){var r=e.target.closest(".run");if(
 document.addEventListener("input",function(e){if(e.target.id!=="daysearch")return;var q=e.target.value.trim().toLowerCase(),mm=q.match(/(\d+)/);document.querySelectorAll("#days90 .phase").forEach(function(ph){var any=false;ph.querySelectorAll(".dl").forEach(function(a){var hit=!q||a.textContent.toLowerCase().indexOf(q)>-1||(mm&&a.getAttribute("href")==="#day-"+mm[1]);a.style.display=hit?"":"none";if(hit)any=true});ph.style.display=any?"":"none";if(q)ph.open=any})});
 var L=$$("lesson");function addcopy(){if(!L)return;L.querySelectorAll("pre:not(.out):not([data-c])").forEach(function(p){p.dataset.c=1;var w=document.createElement("div");w.className="code";p.replaceWith(w);w.appendChild(p);var b=document.createElement("button");b.className="copy";b.textContent="Copy";w.insertBefore(b,p)})}
 if(L){new MutationObserver(addcopy).observe(L,{childList:true});addcopy()}}
+</script>
+<script>
+{const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".shots").forEach(b=>{const g=document.createElement("div");g.className="gal";b.before(g);g.append(b);const f=[...b.children],n=f.length;if(n<2)return;
+const nav=document.createElement("div");nav.className="gnav";nav.innerHTML='<button type="button" aria-label="Previous picture">←</button><span aria-live="polite"></span><button type="button" aria-label="Next picture">→</button>';g.append(nav);
+const [p,c,x]=nav.children;let k=0;
+const paint=()=>{c.textContent=`${k+1} / ${n}`;p.disabled=k===0;x.disabled=k===n-1};
+const to=i=>{k=Math.max(0,Math.min(n-1,i));paint();b.scrollTo({left:f[k].offsetLeft-f[0].offsetLeft,behavior:calm?"auto":"smooth"})};
+p.onclick=()=>to(k-1);x.onclick=()=>to(k+1);
+b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();to(k+d)}};
+let t;b.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{k=Math.max(0,Math.min(n-1,Math.round(b.scrollLeft/(b.clientWidth+18))));paint()},120)},{passive:true});paint()})}
 </script>
 </body>
 </html>
